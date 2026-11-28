@@ -32,6 +32,8 @@ create policy "admins manage" on theses for all
   using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
--- Daily 09:00 UTC accessibility check (needs pg_cron + pg_net):
--- select cron.schedule('thesis-file-check', '0 9 * * *',
---   $$ select net.http_post('https://<project>.supabase.co/functions/v1/make-server-23654ec3/admin/checks/run') $$);
+-- Hourly scheduler tick (needs pg_cron + pg_net). The function itself decides whether a
+-- check is due from the saved schedule. Set the CRON_SECRET function secret first.
+-- select cron.schedule('thesis-file-check', '0 * * * *',
+--   $$ select net.http_post('https://<project>.supabase.co/functions/v1/make-server-23654ec3/cron/run',
+--        headers := '{"x-cron-secret":"<CRON_SECRET>"}'::jsonb) $$);

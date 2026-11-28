@@ -232,6 +232,21 @@ for (const [action, status] of [["archive", "archived"], ["restore", "active"]] 
   });
 }
 
+// Scheduler hook: call hourly (pg_cron / external cron) with header `x-cron-secret: $CRON_SECRET`.
+// Runs the checks only when the saved schedule (daily/weekly at hourUtc) is due.
+app.post(`${P}/cron/run`, async (c) => {
+  const secret = Deno.env.get("CRON_SECRET");
+  if (!secret || c.req.header("x-cron-secret") !== secret) return c.json({ error: "Unauthorized" }, 401);
+  const sch = (await kv.get("config:schedule")) ?? { enabled: true, frequency: "daily", hourUtc: 9 };
+  const last = await kv.get("config:last-run");
+  const now = new Date();
+  const periodH = sch.frequency === "weekly" ? 167 : 23;
+  const due = sch.enabled && now.getUTCHours() === sch.hourUtc &&
+    (!last || now.getTime() - new Date(last.at).getTime() >= periodH * 3600_000);
+  if (due) await runChecks();
+  return c.json({ ran: due });
+});
+
 app.post(`${P}/admin/checks/run`, async (c) => { await runChecks(); return c.json({ ok: true }); });
 app.post(`${P}/admin/checks/:id`, async (c) => {
   const t = await kv.get(`thesis:${c.req.param("id")}`);
