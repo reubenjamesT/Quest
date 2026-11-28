@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Inter:Regular'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Inter:Medium'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Inter:Semi Bold'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Libre Baskerville:Regular'; src: url('https://static.figma.com/font/LibreBaskerville_wght__1') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Libre Baskerville:Italic'; src: url('https://static.figma.com/font/LibreBaskerville-Italic_wght__1') format('woff2'); font-weight: 400; font-style: italic; }
+
+@theme {
+  --font-ui: 'Inter:Regular', system-ui, sans-serif;
+  --font-ui-medium: 'Inter:Medium', system-ui, sans-serif;
+  --font-ui-semibold: 'Inter:Semi Bold', system-ui, sans-serif;
+  --font-serif: 'Libre Baskerville:Regular', Georgia, serif;
+  --font-serif-italic: 'Libre Baskerville:Italic', Georgia, serif;
+  --color-ink: #11192d;
+  --color-slate: #596579;
+  --color-line: #dee5ed;
+  --color-brand: #377dfa;
+  --color-tint: #eff7ff;
+}
+
+@layer base {
+  body { font-family: var(--font-ui); color: #11192d; background: #fff; }
+  button { cursor: pointer; }
+}
