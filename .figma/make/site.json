@@ -1,0 +1,10 @@
+{
+  "description": "A Supabase-backed project platform that stores and manages application data while helping users understand database structure and logic.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
