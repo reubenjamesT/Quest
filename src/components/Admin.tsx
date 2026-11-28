@@ -208,6 +208,7 @@ export function Collection() {
 }
 
 /* ───────── Upload ───────── */
+const L = ({ t, children }: { t: string; children: ReactNode }) => <label className="block font-ui-medium text-xs">{t}<div className="mt-2 font-ui text-[13px]">{children}</div></label>
 export function Upload() {
   const ok = useAdminGuard()
   const [f, setF] = useState({ title: '', author: '', year: String(new Date().getFullYear()), discipline: '', abstract: '', keywords: '' })
@@ -233,7 +234,6 @@ export function Upload() {
       await api.upload(fd); go('/admin')
     } catch (x: any) { setErr(x.message); setRejected(file.name) } finally { setBusy(false) }
   }
-  const L = ({ t, children }: { t: string; children: ReactNode }) => <label className="block font-ui-medium text-xs">{t}<div className="mt-2 font-ui text-[13px]">{children}</div></label>
   return (
     <AdminLayout tab="collection">
       <p className={label}>Thesis collection / New thesis</p>
