@@ -1,5 +1,5 @@
 {
-  "description": "A Supabase-backed project platform that stores and manages application data while helping users understand database structure and logic.",
+  "description": "Review project progress, verify whether requested work is complete, and quickly identify any remaining tasks.",
   "robots": {
     "index": false
   },
