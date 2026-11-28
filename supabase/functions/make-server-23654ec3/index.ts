@@ -43,7 +43,11 @@ function init() {
     if (!data?.some((b: any) => b.name === BUCKET)) {
       await s.storage.createBucket(BUCKET, { public: false, fileSizeLimit: MAX_BYTES });
     }
-    if (!(await kv.get("config:seeded"))) await seed();
+    if (!(await kv.get("config:seeded"))) {
+      // Demo records only when explicitly requested (set SEED_DEMO=true); production starts empty.
+      if (Deno.env.get("SEED_DEMO") === "true") await seed();
+      else { await kv.set("config:schedule", { enabled: true, frequency: "daily", hourUtc: 9 }); await kv.set("config:seeded", true); }
+    }
   })().catch((e) => { ready = null; throw e; });
   return ready;
 }

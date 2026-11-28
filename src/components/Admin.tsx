@@ -56,7 +56,11 @@ export function AdminLayout({ tab, children }: { tab: 'collection' | 'accessibil
 function useAdminGuard() {
   const [ok, setOk] = useState(false)
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => (data.session ? setOk(true) : go('/admin/login')))
+    supabase.auth.getSession().then(async ({ data }) => {
+      // UI convenience only; the server re-checks the admin role on every request.
+      if (data.session?.user.app_metadata?.role === 'admin') setOk(true)
+      else { await supabase.auth.signOut(); go('/admin/login') }
+    })
   }, [])
   return ok
 }
